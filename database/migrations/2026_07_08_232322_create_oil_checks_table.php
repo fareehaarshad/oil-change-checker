@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('oil_checks', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('current_odometer');
+            $table->unsignedInteger('previous_odometer');
+            $table->date('previous_oil_change_date');
             $table->timestamps();
         });
     }
