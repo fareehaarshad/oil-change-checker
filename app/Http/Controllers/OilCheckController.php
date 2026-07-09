@@ -29,7 +29,7 @@ class OilCheckController extends Controller
             ],
             'previous_oil_change_date' => [
                 'required',
-                'integer',
+                'date',
                 'before:today',
             ],
         ],
@@ -42,7 +42,7 @@ class OilCheckController extends Controller
         return redirect()->route('result', $oilCheck); 
     }
 
-    public function result(OilCheck $oilChange): View {
+    public function result(OilCheck $oilCheck): View {
         return view('result', compact('oilCheck'));
     }
 }
