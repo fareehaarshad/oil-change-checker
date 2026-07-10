@@ -17,15 +17,22 @@ class OilCheck extends Model
         'previous_oil_change_date' => 'date',
     ];
 
-    public function isDue(): bool {
-        return $this->kmSinceLastOilChange() > 5000 ||  $this->monthsSinceLastOilChange() > 6;
+    public function isDue(): bool
+    {
+        $sixMonthsAfterLastChange = $this->previous_oil_change_date->addMonths(6);
+
+        return $this->kmSinceLastOilChange() > 5000
+            || Carbon::today()->isAfter($sixMonthsAfterLastChange);
     }
 
-    public function kmSinceLastOilChange(): int {
+    public function kmSinceLastOilChange(): int
+    {
         return $this->current_odometer - $this->previous_odometer;
     }
 
-    public function monthsSinceLastOilChange(): int {
+    public function monthsSinceLastOilChange(): int
+    {
         return $this->previous_oil_change_date->diffInMonths(Carbon::today());
     }
+    
 }

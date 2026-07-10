@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oil Change Checker</title>
+    <title>Oil Change Form</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -72,7 +72,7 @@
 </head>
 <body>
     <div class="card">
-        <h1>Oil Change Checker</h1>
+        <h1>Oil Change Form</h1>
         <p class="subtitle">Please enter your odometer readings to find out if your car is due for an oil change</p>
 
         <form action="{{ route('check') }}" method="POST" novalidate>
